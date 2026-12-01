@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talking about the Future — Unit 5 Grammar Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdf6ec;--ink:#2b2a33;--muted:#6b6a75;--card:#fff;--line:#eadfcf;
+  --orange:#e8833a;--orange-d:#c9651d;--yellow:#fff3b0;--blue:#d6eef7;
+  --green:#2e9e5b;--green-l:#dcf5e6;--red:#d94a4a;--red-l:#fde3e3;
+  --c100:#2e9e5b;--c75:#7cb342;--c50:#e8a92b;--c25:#ef7d36;--c0:#d94a4a;
+  --fc:#2f7fa3;--fc-l:#dcf0f8;--fp:#8a4fd1;--fp-l:#efe4fb;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:19px;line-height:1.5}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+.app{display:grid;grid-template-columns:280px 1fr;height:100vh}
+/* sidebar */
+nav{background:#2b2a33;color:#f3efe8;overflow-y:auto;padding:18px 12px}
+nav .brand{font-weight:900;font-size:20px;padding:4px 10px 14px;color:#ffd27a}
+nav .sec{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#a9a6b3;margin:14px 10px 4px;font-weight:800}
+nav a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border-radius:9px;color:#f3efe8;text-decoration:none;font-size:15px;cursor:pointer}
+nav a:hover{background:#3b3a45}
+nav a.active{background:var(--orange);color:#fff;font-weight:800}
+nav .badge{font-size:12px;background:#4a4856;border-radius:20px;padding:1px 8px;white-space:nowrap}
+nav a.active .badge{background:rgba(255,255,255,.25)}
+/* main */
+main{display:flex;flex-direction:column;height:100vh;min-width:0}
+header{display:flex;align-items:center;gap:14px;padding:10px 26px;background:#fff;border-bottom:2px solid var(--line)}
+header .menu{display:none;border:0;background:var(--orange);color:#fff;border-radius:8px;padding:4px 12px}
+header .where{font-weight:800;color:var(--orange-d)}
+header .count{margin-left:auto;color:var(--muted);font-size:15px}
+.prog{height:5px;background:var(--line)}.prog>div{height:100%;background:var(--orange);transition:width .3s}
+.stage{flex:1;overflow-y:auto;padding:28px 40px 40px}
+.slide{max-width:1050px;margin:0 auto;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+footer{display:flex;justify-content:space-between;padding:12px 26px;background:#fff;border-top:2px solid var(--line)}
+footer button{border:0;border-radius:12px;padding:10px 22px;font-weight:800;background:var(--orange);color:#fff}
+footer button:disabled{background:#ddd;color:#999;cursor:default}
+footer button.ghost{background:#f1e6d6;color:var(--ink)}
+/* typography */
+h1{font-size:46px;line-height:1.1;margin:8px 0 12px}
+h2{font-size:32px;margin:0 0 14px;line-height:1.2}
+h3{font-size:22px;margin:22px 0 8px}
+.ua{color:var(--muted);font-weight:600;font-size:.8em}
+h2 .ua{display:block;font-size:19px;margin-top:2px}
+.center{text-align:center}.big{font-size:24px}
+b{font-weight:800}
+.hl{padding:1px 8px;border-radius:7px;font-weight:800}
+.hl.fc{background:var(--fc-l);color:var(--fc)}.hl.fp{background:var(--fp-l);color:var(--fp)}
+.kicker{display:inline-block;background:var(--orange);color:#fff;font-weight:800;padding:4px 14px;border-radius:30px;font-size:15px}
+.lead{font-size:22px;color:#4a4955;max-width:780px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 20px;margin:12px 0}
+.bigidea{border-radius:18px;padding:16px 22px;font-size:21px;margin:10px 0 16px}
+.bigidea.fc{background:var(--fc-l);border-left:8px solid var(--fc)}
+.bigidea.fp{background:var(--fp-l);border-left:8px solid var(--fp)}
+.bigidea.t1{background:var(--yellow);border-left:8px solid var(--orange)}
+.tip{background:#fff8e1;border:2px dashed #f1c75b;border-radius:14px;padding:10px 16px;margin:12px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chips span{background:#fff;border:2px solid var(--line);border-radius:30px;padding:4px 14px;font-weight:700;font-size:17px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+/* title */
+.topic-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:22px 0}
+.tcard{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:0;border-radius:18px;padding:16px 20px;background:#fff;box-shadow:0 3px 0 var(--line);border:2px solid var(--line);transition:transform .15s}
+.tcard:hover{transform:translateY(-3px)}
+.tcard .num{font-weight:900;font-size:15px;color:#fff;border-radius:30px;padding:0 10px;margin-bottom:4px}
+.tcard b{font-size:22px}.tcard small{color:var(--muted);font-size:16px}
+.t1 .num{background:var(--orange)}.t2 .num{background:var(--fc)}.t3 .num{background:var(--fp)}.t4 .num{background:var(--green)}
+.howto{background:#fff;border-radius:16px;padding:14px 18px;border:2px solid var(--line);font-size:17px}
+/* meter */
+.meter{background:#fff;border:2px solid var(--line);border-radius:20px;padding:18px 24px}
+.meter-top{display:flex;align-items:center;gap:18px}
+.pct{font-size:56px;font-weight:900;min-width:150px}
+#pctLabel{font-size:24px;font-weight:800}
+.meter input[type=range]{width:100%;margin:14px 0 2px;accent-color:var(--orange);height:28px}
+.ticks{display:flex;justify-content:space-between;font-weight:800;color:var(--muted);font-size:15px}
+.meter .chips span{font-size:19px;color:#fff;border:0}
+.examples div{font-size:21px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.examples div:last-child{border:0}
+/* patterns */
+.patterns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pat{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 16px}
+.pat.warn{border-color:#f3b37d;background:#fff6ee}
+.pat .formula{font-weight:900;font-size:18px;color:var(--orange-d)}
+.pat .eg{font-size:19px;margin:4px 0}
+.pat .note{font-size:16px;color:var(--muted)}
+.pat.wide{grid-column:1/-1}
+table.gl{border-collapse:collapse;width:100%;font-size:17px}
+table.gl td{padding:3px 6px;border-bottom:1px solid var(--line)}
+table.gl td:first-child{font-weight:800}
+/* timeline */
+.tl{width:100%;max-width:820px;display:block;margin:6px auto}
+.tl text{font-family:'Nunito',sans-serif;font-weight:800}
+.grow{transform-box:fill-box;transform-origin:left center;animation:grow 1.6s ease-out both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.pop{animation:pop .5s 1.5s both}
+@keyframes pop{from{opacity:0}to{opacity:1}}
+.uses.three{grid-template-columns:repeat(3,1fr)}
+.use h4{margin:0 0 4px;font-size:19px}
+.use.c-will{border-color:#e8a92b}.use.c-go{border-color:#2e9e5b}.use.c-fc{border-color:var(--fc);background:var(--fc-l)}
+.replay{border:0;background:#f1e6d6;border-radius:10px;padding:4px 12px;font-weight:700;font-size:15px;display:block;margin:0 auto}
+.uses{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.use{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 16px;font-size:18px}
+/* form table */
+.formula.big{font-size:34px;font-weight:900;text-align:center;border-radius:18px;padding:12px;margin:6px 0 14px;color:#fff}
+.formula.big.fc{background:var(--fc)}.formula.big.fp{background:var(--fp)}
+table.form{width:100%;border-collapse:separate;border-spacing:0 8px}
+table.form th{width:200px;text-align:left;background:#fff;border:2px solid var(--line);border-right:0;border-radius:14px 0 0 14px;padding:10px 14px;font-size:18px}
+table.form td{background:#fff;border:2px solid var(--line);border-left:0;border-radius:0 14px 14px 0;padding:10px 14px;font-size:20px}
+table.form small{color:var(--muted);font-size:16px}
+.ing{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ing div{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-size:18px}
+.bad{color:var(--red);text-decoration:line-through}.good{color:var(--green);font-weight:800}
+/* flip */
+.flips{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.flip{border:2px solid var(--fp);background:#fff;border-radius:14px;padding:12px 8px;font-size:20px;font-weight:800;color:var(--fp);min-height:64px}
+.flip.open{background:var(--fp);color:#fff}
+/* builder */
+.builder{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 18px}
+.bline{min-height:56px;border:2px dashed #cfc3b1;border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;align-items:center}
+.bpool{display:flex;flex-wrap:wrap;gap:8px}
+.tile{border:0;border-radius:10px;padding:6px 14px;font-weight:800;background:var(--yellow);box-shadow:0 3px 0 #e0cf74;font-size:19px}
+.bline .tile{background:var(--blue);box-shadow:0 3px 0 #9fcde0}
+.bctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bctrl button{border:0;border-radius:10px;padding:6px 16px;font-weight:800;background:var(--orange);color:#fff}
+.bctrl button.ghost{background:#f1e6d6;color:var(--ink)}
+.bmsg{font-weight:800}
+/* compare */
+.toggle{display:flex;gap:10px;justify-content:center;margin:10px 0}
+.toggle button{border:3px solid transparent;border-radius:14px;padding:10px 22px;font-weight:900;font-size:21px;background:#fff}
+.toggle button.on.fcb{border-color:var(--fc);background:var(--fc-l);color:var(--fc)}
+.toggle button.on.fpb{border-color:var(--fp);background:var(--fp-l);color:var(--fp)}
+table.cmp{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;font-size:18px;margin-top:10px}
+table.cmp th,table.cmp td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.cmp thead th{color:#fff;font-size:20px}
+table.cmp thead th.fc{background:var(--fc)}table.cmp thead th.fp{background:var(--fp)}table.cmp thead th:first-child{background:#2b2a33}
+/* exercises */
+.instr{font-size:20px;background:#fff;border-left:6px solid var(--orange);padding:10px 16px;border-radius:0 12px 12px 0;margin:6px 0 10px}
+.scorebar{position:sticky;top:-28px;z-index:2;display:flex;align-items:center;gap:16px;background:var(--bg);padding:10px 0;font-weight:800}
+.pbar{flex:1;height:14px;background:#efe3d1;border-radius:10px;overflow:hidden}
+.pbar>div{height:100%;background:var(--green);transition:width .3s}
+ol.qs{list-style:none;padding:0;margin:0;counter-reset:q}
+.q{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 16px 12px 58px;margin:10px 0;position:relative;counter-increment:q}
+.q::before{content:counter(q);position:absolute;left:14px;top:12px;width:32px;height:32px;border-radius:50%;background:#f1e6d6;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:16px}
+.q.ok{border-color:var(--green);background:#f6fdf8}.q.ok::before{background:var(--green);color:#fff;content:"✓"}
+.q.no{border-color:var(--red);background:#fffafa}.q.no::before{background:var(--red);color:#fff;content:"✗"}
+.qt{font-size:21px}
+.gap{display:inline-block;min-width:110px;border-bottom:3px solid #cfc3b1;text-align:center;font-weight:800;padding:0 6px}
+.gap.ok{color:var(--green);border-color:var(--green)}.gap.no{color:var(--red);border-color:var(--red)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.opt{border:2px solid var(--line);background:#fdfaf5;border-radius:12px;padding:6px 16px;font-weight:700;font-size:19px}
+.opt:hover:not(:disabled){border-color:var(--orange);background:#fff4e8}
+.opt:disabled{cursor:default;opacity:.55}
+.opt.right{background:var(--green-l);border-color:var(--green);opacity:1;color:#1d6b3d}
+.opt.wrong{background:var(--red-l);border-color:var(--red);opacity:1;color:#9b2c2c}
+.opt.p100{border-color:var(--c100)}.opt.p75{border-color:var(--c75)}.opt.p50{border-color:var(--c50)}.opt.p25{border-color:var(--c25)}.opt.p0{border-color:var(--c0)}
+.qt input{font-family:inherit;font-size:20px;font-weight:700;border:2px solid #cfc3b1;border-radius:10px;padding:3px 10px;width:250px;max-width:100%;background:#fffdf8}
+.qt input:focus{outline:none;border-color:var(--orange)}
+.qt input.tryagain{border-color:var(--c25);background:#fff4ea}
+.verb{color:var(--orange-d);font-weight:800}
+.chk{border:0;background:var(--orange);color:#fff;border-radius:10px;padding:4px 14px;font-weight:800;font-size:16px;margin-left:6px}
+.fb{font-size:17px;margin-top:6px}
+.fb.ok{color:#1d6b3d}.fb.no{color:#9b2c2c}.fb.try{color:#a85a14}
+.fb .ans{font-weight:900}
+.tag{display:inline-block;font-size:14px;font-weight:900;color:#fff;border-radius:20px;padding:0 9px;margin-right:6px;vertical-align:2px}
+.exbtns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.exbtns button{border:0;border-radius:12px;padding:10px 18px;font-weight:800;background:var(--orange);color:#fff}
+.exbtns button.ghost{background:#f1e6d6;color:var(--ink)}
+.done-msg{margin-top:12px;font-size:20px;font-weight:800;background:var(--green-l);border-radius:14px;padding:12px 16px;display:none}
+.done-msg.show{display:block}
+/* results */
+.res{display:grid;grid-template-columns:1fr;gap:8px}
+.resrow{display:grid;grid-template-columns:300px 1fr 70px;gap:12px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:700}
+.total{font-size:40px;font-weight:900;text-align:center;margin:14px 0}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  nav{position:fixed;inset:0 30% 0 0;z-index:10;transform:translateX(-105%);transition:transform .25s}
+  nav.open{transform:none}
+  header .menu{display:block}
+  .stage{padding:18px}
+  .two,.patterns,.uses,.uses.three,.ing,.topic-cards{grid-template-columns:1fr}
+  .flips{grid-template-columns:repeat(2,1fr)}
+  h1{font-size:34px}.resrow{grid-template-columns:1fr 1fr 50px}
+  .q{padding-left:52px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav id="nav"></nav>
+  <main>
+    <header>
+      <button class="menu" id="menuBtn">☰</button>
+      <span class="where" id="where"></span>
+      <span class="count" id="count"></span>
+    </header>
+    <div class="prog"><div id="prog"></div></div>
+    <div class="stage" id="stage"></div>
+    <footer>
+      <button id="prev" class="ghost">← Back</button>
+      <button id="next">Next →</button>
+    </footer>
+  </main>
+</div>
+
+<script>
+/* ================= TIMELINES ================= */
+function timeline(kind, opts){
+  opts = opts || {};
+  var col = kind === "fc" ? "#2f7fa3" : "#8a4fd1";
+  var point = opts.point || (kind === "fc" ? "8 pm tomorrow" : "By 8 pm tomorrow");
+  var label = opts.label || (kind === "fc" ? "watching a film" : "do my homework");
+  var s = '<svg class="tl" viewBox="0 0 760 170" xmlns="http://www.w3.org/2000/svg">';
+  s += '<defs><marker id="arr'+kind+'" markerWidth="12" markerHeight="12" refX="8" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#2b2a33"/></marker></defs>';
+  s += '<line x1="20" y1="110" x2="740" y2="110" stroke="#2b2a33" stroke-width="4" marker-end="url(#arr'+kind+')"/>';
+  s += '<line x1="90" y1="98" x2="90" y2="122" stroke="#2b2a33" stroke-width="4"/>';
+  s += '<text x="90" y="148" text-anchor="middle" font-size="20" fill="#2b2a33">NOW</text>';
+  s += '<line x1="470" y1="30" x2="470" y2="124" stroke="#d94a4a" stroke-width="3" stroke-dasharray="7 6"/>';
+  s += '<text x="470" y="22" text-anchor="middle" font-size="20" fill="#d94a4a">'+point+'</text>';
+  s += '<text x="470" y="160" text-anchor="middle" font-size="16" fill="#d94a4a">⏸ момент у майбутньому</text>';
+  if(kind === "fc"){
+    s += '<rect class="grow" x="330" y="62" width="280" height="34" rx="17" fill="'+col+'"/>';
+    s += '<text x="470" y="85" text-anchor="middle" font-size="19" fill="#fff" class="pop">'+label+' …</text>';
+    s += '<text x="330" y="54" font-size="15" fill="'+col+'" class="pop">почалось раніше</text>';
+    s += '<text x="610" y="54" text-anchor="end" font-size="15" fill="'+col+'" class="pop">ще триває</text>';
+  } else {
+    s += '<rect class="grow" x="180" y="62" width="230" height="34" rx="17" fill="'+col+'"/>';
+    s += '<text x="295" y="85" text-anchor="middle" font-size="19" fill="#fff" class="pop">'+label+'</text>';
+    s += '<g class="pop"><circle cx="425" cy="79" r="18" fill="#2e9e5b"/><text x="425" y="86" text-anchor="middle" font-size="22" fill="#fff">✓</text></g>';
+    s += '<text x="425" y="50" text-anchor="middle" font-size="15" fill="#2e9e5b" class="pop">вже готово!</text>';
+  }
+  s += '</svg>';
+  return s;
+}
+function replayBtn(){return '<button class="replay" data-replay>↻ показати ще раз</button>';}
+
+/* ================= SURE LEVELS ================= */
+var SURE = [
+  {p:"0%", c:"var(--c0)", ua:"Точно НЕ станеться", ex:["definitely won't","there's no chance (that)"],
+   s:["Robots <b>definitely won't</b> do our homework.","<b>There's no chance that</b> robots will do our homework."]},
+  {p:"25%", c:"var(--c25)", ua:"Малоймовірно", ex:["probably won't","is / are (fairly) unlikely to"],
+   s:["Robots <b>probably won't</b> do our homework.","Robots <b>are fairly unlikely to</b> do our homework."]},
+  {p:"50%", c:"var(--c50)", ua:"Може так, а може ні (50 / 50)", ex:["will possibly","may","might","could"],
+   s:["Robots <b>will possibly</b> do our homework.","Robots <b>might</b> do our homework.","Robots <b>could</b> do our homework."]},
+  {p:"75%", c:"var(--c75)", ua:"Швидше за все, так", ex:["will probably","is / are likely to","there's a good chance (that)"],
+   s:["Robots <b>will probably</b> do our homework.","Robots <b>are likely to</b> do our homework.","<b>There's a good chance that</b> robots will do our homework."]},
+  {p:"100%", c:"var(--c100)", ua:"Точно станеться", ex:["will definitely","is / are sure to","is / are bound to","is / are certain to"],
+   s:["Robots <b>will definitely</b> do our homework.","Robots <b>are sure to</b> do our homework.","Robots <b>are bound to</b> do our homework."]}
+];
+
+/* ================= EXERCISE DATA ================= */
+var PCT = ["100%","75%","50%","25%","0%"];
+var EX = {};
+EX.e11 = {kind:"mcq", fixed:true, pct:true,
+  title:"Exercise 1.1 · How sure?", instr:"Read the sentence. How sure is the speaker? Choose the percentage.<br><span class='ua'>Прочитай речення. Наскільки впевнена людина? Обери відсоток.</span>",
+  items:[
+  {q:"Scientists <b>will definitely</b> find new planets.", a:0, ex:"will definitely = 100%"},
+  {q:"Robots <b>are likely to</b> replace cashiers in shops.", a:1, ex:"be likely to = 75%"},
+  {q:"We <b>might</b> live on Mars one day.", a:2, ex:"might = 50%"},
+  {q:"People <b>probably won't</b> drive petrol cars in 2080.", a:3, ex:"probably won't = 25%"},
+  {q:"<b>There's no chance that</b> dinosaurs will come back.", a:4, ex:"there's no chance = 0%"},
+  {q:"Prices <b>are bound to</b> go up next year.", a:0, ex:"be bound to = 100%"},
+  {q:"It <b>could</b> snow tomorrow.", a:2, ex:"could = 50%"},
+  {q:"Teachers <b>are fairly unlikely to</b> disappear.", a:3, ex:"be (fairly) unlikely to = 25%"},
+  {q:"<b>There's a good chance that</b> phones will get even thinner.", a:1, ex:"there's a good chance = 75%"},
+  {q:"We <b>definitely won't</b> travel back in time.", a:4, ex:"definitely won't = 0%"},
+  {q:"The final match <b>is certain to</b> be exciting.", a:0, ex:"be certain to = 100%"},
+  {q:"She <b>will probably</b> pass the exam.", a:1, ex:"will probably = 75%"},
+  {q:"Flying cars <b>may</b> become popular.", a:2, ex:"may = 50%"},
+  {q:"Humans <b>definitely won't</b> live forever.", a:4, ex:"definitely won't = 0%"},
+  {q:"Paper books <b>are unlikely to</b> disappear completely.", a:3, ex:"be unlikely to = 25%"}
+]};
+EX.e12 = {kind:"mcq",
+  title:"Exercise 1.2 · Choose the correct form", instr:"Choose the correct option to complete the sentence.<br><span class='ua'>Обери правильний варіант, щоб доповнити речення.</span>",
+  items:[
+  {q:"It's ___ rain tomorrow. Take an umbrella.", o:["likely to","likely","will likely to"], a:0, ex:"be likely <b>to</b> + V"},
+  {q:"We ___ go to the cinema tonight, but I'm not sure.", o:["might","might to","are might"], a:0, ex:"might + V (без to)"},
+  {q:"Our team ___ win. It's the best team in the league!", o:["is bound to","bound to","is bound"], a:0, ex:"is bound <b>to</b> + V"},
+  {q:"He ___ come today. He's ill.", o:["definitely won't","won't definitely","definitely not will"], a:0, ex:"definitely стоїть <b>перед</b> won't"},
+  {q:"There's a good chance ___ it will be sunny.", o:["that","to","of"], a:0, ex:"There's a good chance <b>that</b> + речення"},
+  {q:"She ___ be late again. She is always late.", o:["will probably","will probably to","is probably to"], a:0, ex:"will probably + V"},
+  {q:"They ___ win the lottery.", o:["are unlikely to","unlikely to","are unlikely"], a:0, ex:"are unlikely <b>to</b> + V"},
+  {q:"Robots ___ do our homework one day.", o:["could","could to","are could"], a:0, ex:"could + V (без to)"},
+  {q:"You ___ love this film! It's amazing.", o:["are sure to","are sure","sure to"], a:0, ex:"are sure <b>to</b> + V"},
+  {q:"I ___ visit my grandma at the weekend.", o:["may","may to","am may"], a:0, ex:"may + V"},
+  {q:"Prices ___ go down. Everything is getting more expensive.", o:["probably won't","won't probably","probably don't will"], a:0, ex:"probably стоїть <b>перед</b> won't"},
+  {q:"The new phone ___ be expensive.", o:["is certain to","certain to","is certain"], a:0, ex:"is certain <b>to</b> + V"},
+  {q:"People ___ live on the Moon by 2100.", o:["will possibly","will possible","possibly will to"], a:0, ex:"will possibly + V (possibly, не possible)"},
+  {q:"My brother ___ get the job. He's very talented.", o:["is likely to","is likely","likely to"], a:0, ex:"is likely <b>to</b> + V"},
+  {q:"It's hot and sunny. There's no chance ___ it will snow today.", o:["that","to","for"], a:0, ex:"There's no chance <b>that</b> + речення"}
+]};
+EX.e13 = {kind:"type",
+  title:"Exercise 1.3 · Write the missing word", instr:"Look at the percentage and write ONE missing word. Use the word bank.<br><span class='ua'>Подивись на відсоток і впиши ОДНЕ слово. Слова — у банку нижче.</span>",
+  bank:["definitely","probably","possibly","won't","likely","unlikely","sure","bound","certain","may","might","could","chance","no"],
+  hint:"Подивись на відсоток і на схему речення (є «to» після пропуску? є «is/are» перед ним?).",
+  items:[
+  {q:"<tag>100%</tag> It will ___ rain tomorrow.", a:["definitely"]},
+  {q:"<tag>75%</tag> She will ___ come to the party.", a:["probably"]},
+  {q:"<tag>0%</tag> We definitely ___ win this match.", a:["won't","will not"]},
+  {q:"<tag>75%</tag> He is ___ to pass the test.", a:["likely"]},
+  {q:"<tag>50%</tag> I ___ go out tonight.", a:["may","might","could"]},
+  {q:"<tag>100%</tag> They are ___ to be late. They always are!", a:["sure","bound","certain"]},
+  {q:"<tag>25%</tag> Tom probably ___ call us today.", a:["won't","will not"]},
+  {q:"<tag>75%</tag> There's a good ___ that it will snow.", a:["chance"]},
+  {q:"<tag>25%</tag> She is fairly ___ to win.", a:["unlikely"]},
+  {q:"<tag>100%</tag> The plan is ___ to work.", a:["sure","bound","certain"]},
+  {q:"<tag>50%</tag> Robots will ___ teach in schools.", a:["possibly"]},
+  {q:"<tag>0%</tag> There's ___ chance that he will agree.", a:["no"]},
+  {q:"<tag>50%</tag> It ___ be cold tomorrow.", a:["may","might","could"]},
+  {q:"<tag>100%</tag> Cars will ___ get smarter.", a:["definitely"]},
+  {q:"<tag>25%</tag> Prices are ___ to fall.", a:["unlikely"]}
+]};
+
+EX.e21 = {kind:"mcq",
+  title:"Exercise 2.1 · Choose the Future Continuous", instr:"Choose the correct Future Continuous form.<br><span class='ua'>Обери правильну форму Future Continuous (will be + V-ing).</span>",
+  items:[
+  {q:"This time tomorrow I ___ to London.", o:["will be flying","will fly be","will be fly"], a:0, ex:"will be + fly<b>ing</b>"},
+  {q:"At 9 pm we ___ a film.", o:["will be watching","will watching","will be watch"], a:0, ex:"не забудь <b>be</b> і <b>-ing</b>"},
+  {q:"Don't call me at 7 — I ___ dinner.", o:["will be having","will have be","will be have"], a:0, ex:"will be hav<b>ing</b>"},
+  {q:"In 2050, people ___ electric cars.", o:["will be driving","will driving","will be drive"], a:0, ex:"drive → driv<b>ing</b> (-e зникає)"},
+  {q:"This time next week, she ___ on the beach.", o:["will be lying","will be lieing","will lying"], a:0, ex:"lie → <b>lying</b> (-ie → -y)"},
+  {q:"At midnight, they ___.", o:["will be sleeping","will sleeping","will be sleep"], a:0, ex:"will be sleep<b>ing</b>"},
+  {q:"___ the car tonight? — No, you can take it.", o:["Will you be using","Will you using","You will be using"], a:0, ex:"Питання: <b>Will</b> + you + <b>be</b> + V-ing?"},
+  {q:"Tomorrow at 10 am, I ___ my exam.", o:["will be writing","will be writeing","will writing"], a:0, ex:"write → writ<b>ing</b> (-e зникає)"},
+  {q:"She ___ at 6 pm — she'll be at the gym.", o:["won't be working","won't working","will be not working"], a:0, ex:"Заперечення: <b>won't be</b> + V-ing"},
+  {q:"In 20 years, robots ___ in hospitals.", o:["will be helping","will helping","are be helping"], a:0, ex:"will be help<b>ing</b>"},
+  {q:"This time next month, we ___ in the sea.", o:["will be swimming","will be swiming","will swimming"], a:0, ex:"swim → swi<b>mm</b>ing (подвоєння)"},
+  {q:"At 5 o'clock tomorrow, he ___ football.", o:["will be playing","will play be","will be play"], a:0, ex:"will be play<b>ing</b>"},
+  {q:"___ at 8 pm? — Yes, I'll be studying for the test.", o:["Will you be studying","Will you studying","Are you will be studying"], a:0, ex:"<b>Will</b> you <b>be</b> studying?"},
+  {q:"My parents ___ TV all evening.", o:["will be watching","will be watch","will watching"], a:0, ex:"will be watch<b>ing</b>"},
+  {q:"In a few years, everyone ___ online.", o:["will be studying","will be studing","will studying"], a:0, ex:"study → study<b>ing</b> (y залишається)"}
+]};
+EX.e22 = {kind:"type",
+  title:"Exercise 2.2 · Write the Future Continuous", instr:"Put the verb in brackets into the Future Continuous.<br><span class='ua'>Постав дієслово в дужках у Future Continuous. Пиши тільки пропущені слова (наприклад: <b>will be reading</b>).</span>",
+  hint:"Формула: will be + дієслово з -ing.",
+  items:[
+  {q:"This time tomorrow I ___ <v>(travel)</v> to Kyiv.", a:["will be travelling","will be traveling"]},
+  {q:"At 7 pm she ___ <v>(cook)</v> dinner.", a:["will be cooking"]},
+  {q:"In 2100, people ___ <v>(live)</v> under the ocean.", a:["will be living"]},
+  {q:"At this time next week, we ___ <v>(write)</v> a test.", a:["will be writing"]},
+  {q:"Don't come at 10 — I ___ <v>(sleep)</v>.", a:["will be sleeping"]},
+  {q:"This time next year, he ___ <v>(study)</v> at university.", a:["will be studying"]},
+  {q:"At noon tomorrow, they ___ <v>(fly)</v> over the Alps.", a:["will be flying"]},
+  {q:"In ten years, robots ___ <v>(do)</v> all the housework.", a:["will be doing"]},
+  {q:"At 6 o'clock, my dad ___ <v>(drive)</v> home.", a:["will be driving"]},
+  {q:"Tomorrow evening we ___ <v>(watch)</v> the match.", a:["will be watching"]},
+  {q:"In the future, students ___ <v>(learn)</v> with VR glasses.", a:["will be learning"]},
+  {q:"This time on Saturday, I ___ <v>(swim)</v> in the pool.", a:["will be swimming"]},
+  {q:"At 3 pm, the teacher ___ <v>(check)</v> our tests.", a:["will be checking"]},
+  {q:"In 30 years, people ___ <v>(use)</v> only renewable energy.", a:["will be using"]},
+  {q:"At midnight, the whole city ___ <v>(celebrate)</v> New Year.", a:["will be celebrating"]}
+]};
+EX.e23 = {kind:"type", wide:true,
+  title:"Exercise 2.3 · Negatives and questions", instr:"Use the words in brackets. Make negatives (not) or questions (?) in the Future Continuous.<br><span class='ua'>Утвори заперечення або питання у Future Continuous. Для питань пиши разом із підметом (наприклад: <b>Will you be reading</b>).</span>",
+  hint:"Заперечення: won't be + V-ing. Питання: Will + підмет + be + V-ing?",
+  items:[
+  {q:"I ___ <v>(not / work)</v> tomorrow morning.", a:["won't be working"]},
+  {q:"___ <v>(you / use)</v> the computer at 5 pm?", a:["will you be using"]},
+  {q:"She ___ <v>(not / sleep)</v> at 11 pm. She'll be reading.", a:["won't be sleeping"]},
+  {q:"___ <v>(they / play)</v> football this time tomorrow?", a:["will they be playing"]},
+  {q:"We ___ <v>(not / travel)</v> next summer.", a:["won't be travelling","won't be traveling"]},
+  {q:"___ <v>(he / wait)</v> for us at the station?", a:["will he be waiting"]},
+  {q:"People ___ <v>(not / drive)</v> petrol cars in 2070.", a:["won't be driving"]},
+  {q:"___ <v>(she / study)</v> at 9 pm?", a:["will she be studying"]},
+  {q:"I ___ <v>(not / watch)</v> TV tonight. I'm busy.", a:["won't be watching"]},
+  {q:"___ <v>(you / come)</v> to school tomorrow?", a:["will you be coming"]},
+  {q:"They ___ <v>(not / live)</v> here next year.", a:["won't be living"]},
+  {q:"___ <v>(we / write)</v> a test at 1 pm tomorrow?", a:["will we be writing"]},
+  {q:"My mum ___ <v>(not / cook)</v> this evening.", a:["won't be cooking"]},
+  {q:"___ <v>(robots / teach)</v> children in 2080?", a:["will robots be teaching"]},
+  {q:"He ___ <v>(not / play)</v> computer games at midnight.", a:["won't be playing"]}
+]};
+
+EX.e31 = {kind:"mcq",
+  title:"Exercise 3.1 · Choose the Future Perfect", instr:"Choose the correct Future Perfect form.<br><span class='ua'>Обери правильну форму Future Perfect (will have + V3).</span>",
+  items:[
+  {q:"By 2030, I ___ school.", o:["will have finished","will have finish","will has finished"], a:0, ex:"will <b>have</b> + finish<b>ed</b>"},
+  {q:"By Friday, she ___ the book.", o:["will have read","will have readed","will had read"], a:0, ex:"read – read – <b>read</b>"},
+  {q:"By the time you arrive, we ___ dinner.", o:["will have cooked","will cooked","will have cook"], a:0, ex:"will have + cook<b>ed</b>"},
+  {q:"By 2100, scientists ___ a cure for many diseases.", o:["will have found","will have finded","will has found"], a:0, ex:"find – found – <b>found</b>"},
+  {q:"By the end of the year, he ___ 50 songs.", o:["will have written","will have wrote","will have writed"], a:0, ex:"write – wrote – <b>written</b>"},
+  {q:"By 8 pm, they ___ home.", o:["will have gone","will have went","will have go"], a:0, ex:"go – went – <b>gone</b>"},
+  {q:"By next summer, I ___ to drive.", o:["will have learnt","will have learn","will learnt"], a:0, ex:"will have + <b>learnt / learned</b>"},
+  {q:"By 2050, the sea level ___ a lot.", o:["will have risen","will have rose","will have rised"], a:0, ex:"rise – rose – <b>risen</b>"},
+  {q:"By tomorrow, the workers ___ the bridge.", o:["will have built","will have builded","will has built"], a:0, ex:"build – built – <b>built</b>"},
+  {q:"By 10 o'clock, I ___ my homework.", o:["will have done","will have did","will have do"], a:0, ex:"do – did – <b>done</b>"},
+  {q:"By the end of the lesson, you ___ the rule.", o:["will have understood","will have understand","will have understanded"], a:0, ex:"understand – understood – <b>understood</b>"},
+  {q:"By Monday, she ___ a new phone.", o:["will have bought","will have buyed","will have buy"], a:0, ex:"buy – bought – <b>bought</b>"},
+  {q:"By 2040, many animals ___ extinct.", o:["will have become","will have became","will have becomed"], a:0, ex:"become – became – <b>become</b>"},
+  {q:"By the time we get there, the film ___.", o:["will have started","will have start","will started"], a:0, ex:"will <b>have</b> + start<b>ed</b>"},
+  {q:"By June, we ___ all the exams.", o:["will have taken","will have took","will have take"], a:0, ex:"take – took – <b>taken</b>"}
+]};
+EX.e32 = {kind:"type",
+  title:"Exercise 3.2 · Write the Future Perfect", instr:"Put the verb in brackets into the Future Perfect.<br><span class='ua'>Постав дієслово в дужках у Future Perfect. Пиши тільки пропущені слова (наприклад: <b>will have made</b>).</span>",
+  hint:"Формула: will have + V3 (правильні: -ed; неправильні: 3-тя колонка).",
+  items:[
+  {q:"By 2035, I ___ <v>(graduate)</v> from university.", a:["will have graduated"]},
+  {q:"By Sunday, she ___ <v>(paint)</v> her room.", a:["will have painted"]},
+  {q:"By the end of the day, we ___ <v>(walk)</v> 20 km.", a:["will have walked"]},
+  {q:"By 2060, people ___ <v>(build)</v> a city on the Moon.", a:["will have built"]},
+  {q:"By 9 pm, he ___ <v>(finish)</v> his project.", a:["will have finished"]},
+  {q:"By next year, they ___ <v>(save)</v> enough money.", a:["will have saved"]},
+  {q:"By the time you wake up, I ___ <v>(leave)</v>.", a:["will have left"]},
+  {q:"By 2050, scientists ___ <v>(invent)</v> flying cars.", a:["will have invented"]},
+  {q:"By Friday, I ___ <v>(read)</v> three books.", a:["will have read"]},
+  {q:"By the end of the month, she ___ <v>(learn)</v> 100 new words.", a:["will have learnt","will have learned"]},
+  {q:"By 2040, the population of the city ___ <v>(grow)</v>.", a:["will have grown"]},
+  {q:"By the time the teacher comes, we ___ <v>(write)</v> the test.", a:["will have written"]},
+  {q:"By 6 pm, my dad ___ <v>(fix)</v> the car.", a:["will have fixed"]},
+  {q:"By the end of the century, a lot of ice ___ <v>(melt)</v>.", a:["will have melted"]},
+  {q:"By tomorrow, I ___ <v>(forget)</v> everything!", a:["will have forgotten"]}
+]};
+EX.e33 = {kind:"type", wide:true,
+  title:"Exercise 3.3 · Negatives and questions", instr:"Use the words in brackets. Make negatives (not) or questions (?) in the Future Perfect.<br><span class='ua'>Утвори заперечення або питання у Future Perfect. Для питань пиши разом із підметом (наприклад: <b>Will you have read</b>).</span>",
+  hint:"Заперечення: won't have + V3. Питання: Will + підмет + have + V3?",
+  items:[
+  {q:"I ___ <v>(not / finish)</v> my homework by 6.", a:["won't have finished"]},
+  {q:"___ <v>(you / do)</v> the project by Monday?", a:["will you have done"]},
+  {q:"She ___ <v>(not / arrive)</v> by 8 pm.", a:["won't have arrived"]},
+  {q:"___ <v>(they / build)</v> the new school by September?", a:["will they have built"]},
+  {q:"We ___ <v>(not / see)</v> the film by Friday.", a:["won't have seen"]},
+  {q:"___ <v>(he / leave)</v> by the time we come?", a:["will he have left"]},
+  {q:"Scientists ___ <v>(not / find)</v> all the answers by 2030.", a:["won't have found"]},
+  {q:"___ <v>(she / pass)</v> her driving test by summer?", a:["will she have passed"]},
+  {q:"I ___ <v>(not / read)</v> the book by tomorrow.", a:["won't have read"]},
+  {q:"___ <v>(you / eat)</v> by 7?", a:["will you have eaten"]},
+  {q:"They ___ <v>(not / sell)</v> their house by May.", a:["won't have sold"]},
+  {q:"___ <v>(the film / start)</v> by the time we get there?", a:["will the film have started"]},
+  {q:"My brother ___ <v>(not / clean)</v> his room by dinner.", a:["won't have cleaned"]},
+  {q:"___ <v>(we / finish)</v> this unit by the holidays?", a:["will we have finished"]},
+  {q:"The shop ___ <v>(not / open)</v> by 8 am.", a:["won't have opened"]}
+]};
+
+EX.f1 = {kind:"mcq",
+  title:"Final 1 · Continuous or Perfect?", instr:"Choose the Future Continuous or the Future Perfect. Look for signal words!<br><span class='ua'>Обери Future Continuous або Future Perfect. Шукай слова-підказки!</span>",
+  items:[
+  {q:"This time tomorrow, I ___ <v>(sit)</v> on a plane.", o:["will be sitting","will have sat"], a:0, ex:"<b>this time tomorrow</b> → дія в процесі → Continuous"},
+  {q:"By the end of the week, I ___ <v>(finish)</v> the book.", o:["will be finishing","will have finished"], a:1, ex:"<b>by</b> → вже завершено → Perfect"},
+  {q:"At 10 pm tonight, she ___ <v>(sleep)</v>.", o:["will be sleeping","will have slept"], a:0, ex:"<b>at 10 pm</b> → в процесі → Continuous"},
+  {q:"By 2050, most people ___ <v>(visit)</v> the Moon.", o:["will be visiting","will have visited"], a:1, ex:"<b>by 2050</b> → Perfect"},
+  {q:"In twenty years, we ___ <v>(live)</v> in smart houses.", o:["will be living","will have lived"], a:0, ex:"прогноз про життя в майбутньому (процес) → Continuous"},
+  {q:"By the time you come home, I ___ <v>(cook)</v> dinner.", o:["will be cooking","will have cooked"], a:1, ex:"<b>by the time</b> → вже зроблю → Perfect"},
+  {q:"Don't phone at 7 — we ___ <v>(have)</v> dinner.", o:["will be having","will have had"], a:0, ex:"о 7 будемо в процесі вечері → Continuous"},
+  {q:"By next June, he ___ <v>(pass)</v> all his exams.", o:["will be passing","will have passed"], a:1, ex:"<b>by next June</b> → Perfect"},
+  {q:"This time next week, they ___ <v>(ski)</v> in the mountains.", o:["will be skiing","will have skied"], a:0, ex:"<b>this time next week</b> → Continuous"},
+  {q:"Before the end of the century, the climate ___ <v>(change)</v> a lot.", o:["will be changing","will have changed"], a:1, ex:"<b>before the end of</b> → результат → Perfect"},
+  {q:"At midnight, the whole city ___ <v>(celebrate)</v>.", o:["will be celebrating","will have celebrated"], a:0, ex:"<b>at midnight</b> → в процесі → Continuous"},
+  {q:"By 2030, my sister ___ <v>(graduate)</v> from university.", o:["will be graduating","will have graduated"], a:1, ex:"<b>by 2030</b> → Perfect"},
+  {q:"Tomorrow at 3 pm, I ___ <v>(write)</v> my English test.", o:["will be writing","will have written"], a:0, ex:"<b>tomorrow at 3 pm</b> → в процесі → Continuous"},
+  {q:"Within the next ten years, scientists ___ <v>(develop)</v> new medicines.", o:["will be developing","will have developed"], a:1, ex:"<b>within the next ten years</b> (= до кінця цих 10 років) → Perfect"},
+  {q:"This time next year, I ___ <v>(study)</v> at college.", o:["will be studying","will have studied"], a:0, ex:"<b>this time next year</b> → Continuous"}
+]};
+EX.f2 = {kind:"type", wide:true,
+  title:"Final 2 · Write the correct form", instr:"Put the verb into the Future Continuous or the Future Perfect.<br><span class='ua'>Постав дієслово у Future Continuous або Future Perfect. Спочатку знайди слово-підказку!</span>",
+  hint:"Є by / by the time / before? → will have + V3. Є at… / this time… / in 20 years? → will be + V-ing.",
+  items:[
+  {q:"By 2040, robots ___ <v>(replace)</v> many workers.", a:["will have replaced"]},
+  {q:"At 8 am tomorrow, I ___ <v>(travel)</v> to school.", a:["will be travelling","will be traveling"]},
+  {q:"By the time the lesson ends, we ___ <v>(learn)</v> a lot.", a:["will have learnt","will have learned"]},
+  {q:"This time next Saturday, my friends ___ <v>(play)</v> football.", a:["will be playing"]},
+  {q:"By Christmas, she ___ <v>(save)</v> enough money for a new phone.", a:["will have saved"]},
+  {q:"In 2080, people ___ <v>(fly)</v> to work in air taxis.", a:["will be flying"]},
+  {q:"By tomorrow morning, the snow ___ <v>(melt)</v>.", a:["will have melted"]},
+  {q:"At 6 pm, I ___ <v>(not / work)</v> — come and visit me!", a:["won't be working"]},
+  {q:"By 2030, we ___ <v>(not / solve)</v> all our problems.", a:["won't have solved"]},
+  {q:"___ <v>(you / sleep)</v> at 11 pm tonight?", a:["will you be sleeping"]},
+  {q:"___ <v>(you / finish)</v> the essay by Monday?", a:["will you have finished"]},
+  {q:"This time tomorrow, the students ___ <v>(write)</v> their test.", a:["will be writing"]},
+  {q:"By the end of this year, I ___ <v>(read)</v> 20 books.", a:["will have read"]},
+  {q:"In a few years, everyone ___ <v>(use)</v> AI at school.", a:["will be using"]},
+  {q:"By the time we arrive, the train ___ <v>(leave)</v>.", a:["will have left"]}
+]};
+
+/* ================= SLIDES ================= */
+var V3 = [["do","done"],["go","gone"],["see","seen"],["write","written"],["find","found"],["build","built"],["become","become"],["take","taken"],["read","read"],["buy","bought"],["leave","left"],["forget","forgotten"],["rise","risen"],["eat","eaten"],["make","made"],["grow","grown"]];
+
+var SLIDES = [
+{id:"home", sec:"Start", nav:"Title", html:
+ '<div class="kicker">Unit 5 · Science and Technology · Grammar Builder p.129</div>'+
+ '<h1>Talking about the Future 🔮</h1>'+
+ '<p class="lead">Як робити прогнози англійською: <b>наскільки ти впевнений</b>, що <b>буде відбуватися</b> в певний момент і що <b>вже буде зроблено</b>.</p>'+
+ '<div class="topic-cards">'+
+ '<button class="tcard t1" data-go="t1a"><span class="num">1</span><b>How sure are you?</b><small>Вирази ймовірності: will definitely, likely to, might…</small></button>'+
+ '<button class="tcard t2" data-go="t2a"><span class="num">2</span><b>Future Continuous</b><small>will be + V-ing — дія буде тривати</small></button>'+
+ '<button class="tcard t3" data-go="t3a"><span class="num">3</span><b>Future Perfect</b><small>will have + V3 — дія вже буде завершена</small></button>'+
+ '<button class="tcard t4" data-go="cmp"><span class="num">★</span><b>Continuous vs Perfect</b><small>Порівняння + 2 фінальні вправи</small></button>'+
+ '</div>'+
+ '<div class="howto">💡 <b>Як працювати:</b> спочатку уважно прочитай пояснення (там є інтерактивні елементи — клацай!), потім виконуй вправи. У кожній вправі 15 питань, перевірка одразу. У вправах, де треба писати, є <b>2 спроби</b>. Перемикай слайди кнопками внизу або стрілками ← → на клавіатурі. Наприкінці — твій результат.</div>'
+},
+
+/* ---------- TOPIC 1 ---------- */
+{id:"t1a", sec:"1 · How sure are you?", nav:"Rule: how sure?", html:
+ '<h2>1. How sure are you? <span class="ua">Наскільки ти впевнений, що це станеться?</span></h2>'+
+ '<div class="bigidea t1">Про майбутнє ми не завжди <b>знаємо</b> точно. Тому в англійській є різні слова, щоб показати, <b>на скільки відсотків</b> ти впевнений у своєму прогнозі (prediction).</div>'+
+ '<div class="meter"><div class="meter-top"><span id="pct" class="pct"></span><span id="pctLabel"></span></div>'+
+ '<input type="range" id="sure" min="0" max="4" step="1" value="4">'+
+ '<div class="ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>'+
+ '<div id="exprs" class="chips"></div><div id="exSent" class="examples"></div></div>'+
+ '<p class="tip">👆 Потягни повзунок і подивись, які слова використовуються для кожного рівня впевненості. Приклад той самий — змінюється тільки впевненість.</p>',
+ init:function(){
+   var r=document.getElementById("sure");
+   function upd(){var L=SURE[+r.value];
+     var p=document.getElementById("pct");p.textContent=L.p;p.style.color=L.c;
+     var l=document.getElementById("pctLabel");l.textContent=L.ua;l.style.color=L.c;
+     document.getElementById("exprs").innerHTML=L.ex.map(function(e){return '<span style="background:'+L.c+'">'+e+'</span>';}).join("");
+     document.getElementById("exSent").innerHTML=L.s.map(function(e){return '<div>'+e+'</div>';}).join("");}
+   r.addEventListener("input",upd);upd();
+ }},
+{id:"t1b", sec:"1 · How sure are you?", nav:"Rule: patterns", html:
+ '<h2>Як будувати такі речення <span class="ua">5 схем (patterns) — у кожної свої «правила гри»</span></h2>'+
+ '<div class="patterns">'+
+ '<div class="pat"><div class="formula">will + definitely / probably / possibly + V</div><div class="eg">It <b>will probably</b> rain.</div><div class="note">Слово стоїть <b>після</b> will.</div></div>'+
+ '<div class="pat warn"><div class="formula">definitely / probably + won\'t + V</div><div class="eg">It <b>probably won\'t</b> rain.</div><div class="note">⚠️ А тут слово стоїть <b>перед</b> won\'t! <span class="bad">won\'t probably</span></div></div>'+
+ '<div class="pat"><div class="formula">am / is / are + sure / bound / certain / likely / unlikely + <u>to</u> + V</div><div class="eg">She <b>is likely to</b> win. They <b>are sure to</b> come.</div><div class="note">Не забудь <b>is / are</b> перед словом і <b>to</b> після нього!</div></div>'+
+ '<div class="pat"><div class="formula">may / might / could + V</div><div class="eg">We <b>might</b> go. It <b>could</b> snow.</div><div class="note">Без will і без to! (це modal verbs — модальні дієслова) <span class="bad">might to go</span></div></div>'+
+ '<div class="pat wide"><div class="formula">There\'s a good chance (that) … / There\'s no chance (that) … + ціле речення</div><div class="eg"><b>There\'s a good chance that</b> it will rain. <b>There\'s no chance that</b> he will win.</div><div class="note">Після цього йде повне речення: хто + що зробить.</div></div>'+
+ '</div>'+
+ '<div class="box"><h3 style="margin-top:0">📖 Словничок</h3><table class="gl">'+
+ '<tr><td>definitely</td><td>точно, безумовно</td></tr><tr><td>probably</td><td>мабуть, ймовірно</td></tr><tr><td>possibly</td><td>можливо</td></tr>'+
+ '<tr><td>be sure / certain to</td><td>напевно, точно (впевнений)</td></tr><tr><td>be bound to</td><td>неодмінно, обов\'язково</td></tr>'+
+ '<tr><td>be likely to</td><td>ймовірно, що…</td></tr><tr><td>be unlikely to</td><td>малоймовірно, що…</td></tr><tr><td>a good chance</td><td>хороший шанс</td></tr></table></div>'
+},
+{id:"e11", sec:"1 · How sure are you?", ex:"e11"},
+{id:"e12", sec:"1 · How sure are you?", ex:"e12"},
+{id:"e13", sec:"1 · How sure are you?", ex:"e13"},
+
+/* ---------- TOPIC 2 ---------- */
+{id:"t2a", sec:"2 · Future Continuous", nav:"Rule: meaning", html:
+ '<h2>2. Future Continuous <span class="ua">Майбутній тривалий час — «буду робити»</span></h2>'+
+ '<div class="bigidea fc">🎬 Уяви, що ти <b>ставиш майбутнє на паузу</b> в певний момент. Що ти <b>робитимеш саме в цю хвилину</b>? Дія почалася раніше і ще <b>не закінчилась</b> — вона в процесі. Це і є Future Continuous.</div>'+
+ timeline("fc")+replayBtn()+
+ '<p class="center big">At 8 pm tomorrow I <span class="hl fc">will be watching</span> a film.<br><span class="ua">Завтра о 8 вечора я <b>буду дивитися</b> фільм (він почався раніше і ще йде).</span></p>'+
+ '<h3>Коли використовуємо</h3><div class="uses">'+
+ '<div class="use"><b>1. Дія буде в процесі в конкретний момент у майбутньому</b><br>This time tomorrow I <b>will be flying</b> to Paris.<br><span class="ua">Завтра в цей час я буду летіти до Парижа.</span></div>'+
+ '<div class="use"><b>2. Прогнози: як люди будуть жити в майбутньому</b><br>In 50 years people <b>will be living</b> on Mars.<br><span class="ua">Через 50 років люди житимуть на Марсі.</span></div></div>'+
+ '<h3>🔎 Слова-підказки (signal words)</h3><div class="chips"><span>this time tomorrow</span><span>this time next week / year</span><span>at 8 pm tomorrow</span><span>at noon on Sunday</span><span>at midnight</span><span>in 20 years</span><span>all day tomorrow</span></div>'+
+ '<div class="tip">🇺🇦 Підказка: Future Continuous зазвичай перекладається як <b>«буду робити»</b> (процес).</div>'+
+ '<h3>🤔 Не плутай: will · be going to · Future Continuous</h3>'+
+ '<p class="ua" style="margin-top:0">Усі три можна перекласти «буду робити», але питання в них різні:</p>'+
+ '<div class="uses three">'+
+ '<div class="use c-will"><h4>will + V</h4><b>«Я думаю, що…»</b> — прогноз з думки чи досвіду.<br><i>I think robots <b>will</b> teach in schools.</i></div>'+
+ '<div class="use c-go"><h4>be going to + V</h4><b>«Збираюся»</b> — план, який уже вирішив.<br><i>I\'m <b>going to</b> watch a film tonight.</i><br><b>«Я бачу, що…»</b> — є ознаки зараз.<br><i>Look at the clouds! It\'s <b>going to</b> rain.</i></div>'+
+ '<div class="use c-fc"><h4>will be + V-ing</h4><b>«Буду в процесі»</b> саме в конкретний момент.<br><i>At 9 pm I\'<b>ll be watching</b> it — don\'t call me!</i></div>'+
+ '</div>'
+},
+{id:"t2b", sec:"2 · Future Continuous", nav:"Rule: form", html:
+ '<h2>Як утворюється Future Continuous <span class="ua">Формула (form)</span></h2>'+
+ '<div class="formula big fc">will + be + V-ing</div>'+
+ '<table class="form">'+
+ '<tr><th>➕ Ствердження</th><td>I / You / He / She / We / They <b>will be working</b>.<br><small>Скорочено: I<b>\'ll be</b> working, she<b>\'ll be</b> working.</small></td></tr>'+
+ '<tr><th>➖ Заперечення</th><td>She <b>will not be working</b>. = She <b>won\'t be working</b>.</td></tr>'+
+ '<tr><th>❓ Питання</th><td><b>Will</b> you <b>be working</b>? — Yes, I will. / No, I won\'t.</td></tr></table>'+
+ '<div class="tip">✅ Для всіх осіб однаково: <b>will be</b>. Ніяких <span class="bad">will is</span>, <span class="bad">will are</span>, <span class="bad">will working</span>!</div>'+
+ '<h3>✍️ Як додати -ing</h3><div class="ing">'+
+ '<div><b>звичайно:</b> work → working, play → playing</div>'+
+ '<div><b>-e зникає:</b> live → living, make → making</div>'+
+ '<div><b>подвоєння:</b> swim → swimming, sit → sitting, travel → travelling</div>'+
+ '<div><b>-ie → -y:</b> lie → lying, die → dying</div></div>'+
+ '<h3>⛔ Не використовуємо з дієсловами стану (stative verbs)</h3>'+
+ '<p>know, like, love, want, believe, understand, need — вони не бувають «у процесі».<br><span class="bad">I will be knowing the answer.</span> → <span class="good">I will know the answer.</span></p>'+
+ '<h3>🧩 Склади речення</h3><div class="builder" id="b2"></div>',
+ init:function(){makeBuilder("b2",["This time","tomorrow","I","will","be","sitting","in class"],"Перевір порядок: This time tomorrow + хто + will be + V-ing…");}
+},
+{id:"e21", sec:"2 · Future Continuous", ex:"e21"},
+{id:"e22", sec:"2 · Future Continuous", ex:"e22"},
+{id:"e23", sec:"2 · Future Continuous", ex:"e23"},
+
+/* ---------- TOPIC 3 ---------- */
+{id:"t3a", sec:"3 · Future Perfect", nav:"Rule: meaning", html:
+ '<h2>3. Future Perfect <span class="ua">Майбутній доконаний час — «вже зроблю до…»</span></h2>'+
+ '<div class="bigidea fp">🏁 Уяви <b>дедлайн</b> у майбутньому. Future Perfect показує, що дія <b>вже буде завершена ДО</b> цього моменту. Нас цікавить <b>результат</b>: на момент дедлайну все вже готово ✓.</div>'+
+ timeline("fp")+replayBtn()+
+ '<p class="center big">By 8 pm tomorrow I <span class="hl fp">will have done</span> my homework.<br><span class="ua">До 8 вечора завтра я вже <b>зроблю</b> домашнє завдання (о 8 воно вже готове).</span></p>'+
+ '<h3>Коли використовуємо</h3><div class="uses">'+
+ '<div class="use"><b>1. Дія завершиться до певного моменту в майбутньому</b><br>By 2030 I <b>will have finished</b> school.<br><span class="ua">До 2030 року я вже закінчу школу.</span></div>'+
+ '<div class="use"><b>2. Прогнози: що вже станеться до певного року</b><br>By 2100 scientists <b>will have found</b> a cure for many diseases.<br><span class="ua">До 2100 року науковці вже знайдуть ліки від багатьох хвороб.</span></div></div>'+
+ '<h3>🔎 Слова-підказки (signal words)</h3><div class="chips"><span>by + час: by 2050, by Friday, by 8 pm</span><span>by the end of …</span><span>by the time + …</span><span>before …</span><span>within the next 10 years</span></div>'+
+ '<div class="two"><div class="tip">🔑 <b>by</b> = «до» (не пізніше ніж).<br><b>within the next 10 years</b> = «протягом наступних 10 років» (тобто до кінця цього строку).</div>'+
+ '<div class="tip">⚠️ Після <b>by the time</b> — Present Simple:<br>By the time you <b>come</b>, I will have cooked dinner.<br><span class="bad">By the time you will come</span></div></div>'+
+ '<div class="tip">🇺🇦 Підказка: Future Perfect зазвичай перекладається як <b>«вже зроблю / зробить до…»</b> (результат).</div>'
+},
+{id:"t3b", sec:"3 · Future Perfect", nav:"Rule: form + V3", html:
+ '<h2>Як утворюється Future Perfect <span class="ua">Формула (form)</span></h2>'+
+ '<div class="formula big fp">will + have + V3</div>'+
+ '<table class="form">'+
+ '<tr><th>➕ Ствердження</th><td>I / You / He / She / We / They <b>will have finished</b>.<br><small>Скорочено: I<b>\'ll have</b> finished.</small></td></tr>'+
+ '<tr><th>➖ Заперечення</th><td>He <b>will not have finished</b>. = He <b>won\'t have finished</b>.</td></tr>'+
+ '<tr><th>❓ Питання</th><td><b>Will</b> you <b>have finished</b> by 5? — Yes, I will. / No, I won\'t.</td></tr></table>'+
+ '<div class="tip">✅ Після will завжди <b>have</b> (навіть з he / she / it): <span class="bad">She will has finished.</span> → <span class="good">She will have finished.</span></div>'+
+ '<h3>V3 — третя форма дієслова (past participle)</h3>'+
+ '<p><b>Правильні дієслова</b> (regular verbs): + <b>-ed</b>: finish → finished, visit → visited, live → lived.<br><b>Неправильні</b> (irregular verbs) — третя колонка таблиці. Клацни на картку, щоб побачити V3:</p>'+
+ '<div class="flips">'+V3.map(function(p){return '<button class="flip" data-flip="'+p[0]+'|'+p[1]+'">'+p[0]+'</button>';}).join("")+'</div>'+
+ '<h3>🧩 Склади речення</h3><div class="builder" id="b3"></div>',
+ init:function(){makeBuilder("b3",["By","2050","people","will","have","built","cities","on the Moon"],"Перевір порядок: By 2050 + хто + will have + V3…");}
+},
+{id:"e31", sec:"3 · Future Perfect", ex:"e31"},
+{id:"e32", sec:"3 · Future Perfect", ex:"e32"},
+{id:"e33", sec:"3 · Future Perfect", ex:"e33"},
+
+/* ---------- COMPARE + FINAL ---------- */
+{id:"cmp", sec:"★ Continuous vs Perfect", nav:"Compare", html:
+ '<h2>★ Continuous vs Perfect <span class="ua">Головна різниця: процес чи результат?</span></h2>'+
+ '<div class="toggle"><button class="fcb on" data-cmp="fc">AT 8 pm tomorrow</button><button class="fpb" data-cmp="fp">BY 8 pm tomorrow</button></div>'+
+ '<div id="cmpBox"></div>'+
+ '<table class="cmp"><thead><tr><th></th><th class="fc">Future Continuous</th><th class="fp">Future Perfect</th></tr></thead><tbody>'+
+ '<tr><th>Формула</th><td><b>will be + V-ing</b></td><td><b>will have + V3</b></td></tr>'+
+ '<tr><th>Що означає</th><td>дія буде <b>в процесі</b></td><td>дія <b>вже буде завершена</b></td></tr>'+
+ '<tr><th>Українською</th><td>«<b>буду робити</b>»</td><td>«<b>вже зроблю</b> до…»</td></tr>'+
+ '<tr><th>Слова-підказки</th><td>at 5 pm tomorrow, this time tomorrow / next week, in 20 years</td><td>by 5 pm, by 2050, by the time…, before…, within the next … years</td></tr>'+
+ '</tbody></table>'+
+ '<div class="tip">🔑 Головне правило: бачиш <b>by</b> → майже завжди <b>Future Perfect</b>. Бачиш <b>at / this time</b> → <b>Future Continuous</b>.</div>',
+ init:function(){
+   function show(k){
+     document.querySelectorAll("[data-cmp]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-cmp")===k);});
+     var box=document.getElementById("cmpBox");
+     if(k==="fc") box.innerHTML=timeline("fc",{point:"AT 8 pm tomorrow",label:"doing homework"})+'<p class="center big">At 8 pm tomorrow I <span class="hl fc">will be doing</span> my homework.<br><span class="ua">О 8 я <b>буду робити</b> домашку — ще в процесі ⏳</span></p>';
+     else box.innerHTML=timeline("fp",{point:"BY 8 pm tomorrow",label:"do my homework"})+'<p class="center big">By 8 pm tomorrow I <span class="hl fp">will have done</span> my homework.<br><span class="ua">До 8 я <b>вже зроблю</b> домашку — готово ✓</span></p>';
+   }
+   document.querySelectorAll("[data-cmp]").forEach(function(b){b.onclick=function(){show(b.getAttribute("data-cmp"));};});
+   show("fc");
+ }},
+{id:"f1", sec:"★ Continuous vs Perfect", ex:"f1"},
+{id:"f2", sec:"★ Continuous vs Perfect", ex:"f2"},
+{id:"res", sec:"Finish", nav:"My results", results:true}
+];
+
+/* ================= STATE ================= */
+var state = {};
+function S(id){
+  if(!state[id]){var e=EX[id];state[id]={q:e.items.map(function(it){
+    var order=e.kind!=="mcq"?null:e.fixed?[0,1,2,3,4]:shuffle(it.o.map(function(_,i){return i;}));
+    return {done:false,correct:false,tries:0,val:"",chosen:null,order:order};})};}
+  return state[id];
+}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function score(id){if(!state[id])return null;var s=state[id].q;return {ok:s.filter(function(x){return x.correct;}).length,done:s.filter(function(x){return x.done;}).length,n:s.length};}
+
+/* ================= CHECKING ================= */
+function norm(t){return String(t).toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.?!,;:]/g," ").replace(/\s+/g," ").trim();}
+function variants(list){
+  var out={};
+  list.forEach(function(a){
+    a=norm(a);var forms=[a];
+    if(a.indexOf("learnt")>-1)forms.push(a.replace("learnt","learned"));
+    forms.forEach(function(f){
+      out[f]=1;
+      if(f.indexOf("will ")===0){out["'ll "+f.slice(5)]=1;out["ll "+f.slice(5)]=1;}
+      if(f.indexOf("won't")===0){out["will not"+f.slice(5)]=1;out["wont"+f.slice(5)]=1;}
+    });
+  });
+  return out;
+}
+
+/* ================= RENDER HELPERS ================= */
+function pctClass(i){return ["p100","p75","p50","p25","p0"][i];}
+function pctColor(t){return {"100%":"var(--c100)","75%":"var(--c75)","50%":"var(--c50)","25%":"var(--c25)","0%":"var(--c0)"}[t];}
+function fmtQ(q){
+  return q.replace(/<tag>(.*?)<\/tag>/g,function(_,p){return '<span class="tag" style="background:'+pctColor(p)+'">'+p+'</span>';})
+          .replace(/<v>(.*?)<\/v>/g,'<span class="verb">$1</span>');
+}
+function qHTML(id,i){
+  var e=EX[id],it=e.items[i],st=S(id).q[i],h="";
+  var cls=st.done?(st.correct?"ok":"no"):"";
+  if(e.kind==="mcq"){
+    var opts=e.fixed?PCT:it.o;
+    var gapTxt=st.done?opts[it.a]:"____";
+    var qt=fmtQ(it.q).replace("___",'<span class="gap '+(st.done?(st.correct?"ok":"no"):"")+'">'+gapTxt+'</span>');
+    h+='<div class="qt">'+qt+'</div><div class="opts">';
+    st.order.forEach(function(oi){
+      var c="opt";if(e.pct)c+=" "+pctClass(oi);
+      if(st.done){if(oi===it.a)c+=" right";else if(oi===st.chosen)c+=" wrong";}
+      h+='<button class="'+c+'" data-q="'+i+'" data-o="'+oi+'"'+(st.done?" disabled":"")+'>'+opts[oi]+'</button>';
+    });
+    h+='</div>';
+    if(st.done)h+='<div class="fb '+(st.correct?"ok":"no")+'">'+(st.correct?"✅ Correct! ":"❌ Correct answer: <span class='ans'>"+opts[it.a]+"</span>. ")+'💡 '+it.ex+'</div>';
+  } else {
+    var inp;
+    if(st.done){
+      var shown=it.a[0];it.a.forEach(function(x){if(norm(x)===norm(st.val))shown=x;});inp='<span class="gap '+(st.correct?"ok":"no")+'">'+esc(shown)+'</span>';
+    } else {
+      inp='<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-in="'+i+'" value="'+esc(st.val)+'" class="'+(st.tries===1?"tryagain":"")+'"><button class="chk" data-chk="'+i+'">Check</button>';
+    }
+    h+='<div class="qt">'+fmtQ(it.q).replace("___",inp)+'</div>';
+    if(st.done&&st.correct)h+='<div class="fb ok">✅ Correct!'+(it.a.length>1?' <span class="ua">(можна також: '+it.a.filter(function(x){return norm(x)!==norm(st.val);}).join(" / ")+')</span>':'')+'</div>';
+    else if(st.done)h+='<div class="fb no">❌ You wrote: <s>'+esc(st.val)+'</s>. Correct answer: <span class="ans">'+it.a.join(" / ")+'</span></div>';
+    else if(st.tries===1)h+='<div class="fb try">🤔 Not quite — try once more! 💡 '+e.hint+'</div>';
+  }
+  return '<li class="q '+cls+'" id="q'+i+'">'+h+'</li>';
+}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
+
+function exHTML(id){
+  var e=EX[id];S(id);
+  var h='<h2>'+e.title+'</h2><div class="instr">'+e.instr+'</div>';
+  if(e.bank)h+='<div class="chips">'+e.bank.map(function(w){return '<span>'+w+'</span>';}).join("")+'</div>';
+  h+='<div class="scorebar" id="sbar"></div><ol class="qs">';
+  for(var i=0;i<e.items.length;i++)h+=qHTML(id,i);
+  h+='</ol><div class="done-msg" id="dmsg"></div><div class="exbtns">';
+  if(e.kind==="type")h+='<button data-checkall>Check all answers</button>';
+  h+='<button class="ghost" data-restart>↻ Start this exercise again</button></div>';
+  return h;
+}
+function updScore(id){
+  var sc=score(id),bar=document.getElementById("sbar");if(!bar)return;
+  bar.innerHTML='<span>Score: '+sc.ok+' / '+sc.n+'</span><div class="pbar"><div style="width:'+(sc.ok/sc.n*100)+'%"></div></div><span class="ua">Answered: '+sc.done+' / '+sc.n+'</span>';
+  var m=document.getElementById("dmsg");
+  if(sc.done===sc.n){m.classList.add("show");
+    m.innerHTML=(sc.ok>=13?"🏆 Excellent! ":sc.ok>=10?"👍 Good job! ":sc.ok>=7?"🙂 Not bad! Review the rule and try again. ":"📚 Read the rule once more and try again. ")+"Your score: "+sc.ok+" / "+sc.n+" → натисни Next, щоб іти далі.";
+    m.style.background=sc.ok>=10?"var(--green-l)":"#fff3d6";
+  } else m.classList.remove("show");
+  buildNav();
+}
+function repaintQ(id,i,focus){
+  var li=document.getElementById("q"+i);li.outerHTML=qHTML(id,i);updScore(id);
+  if(focus){var n=document.querySelector('input[data-in="'+i+'"]');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length);}}
+}
+function checkTyped(id,i,silent){
+  var st=S(id).q[i];if(st.done)return false;
+  var inp=document.querySelector('input[data-in="'+i+'"]');if(!inp)return false;
+  var v=norm(inp.value);st.val=inp.value.trim();
+  if(!v){if(!silent){inp.focus();}return false;}
+  st.tries++;
+  if(variants(EX[id].items[i].a)[v]){st.done=true;st.correct=true;}
+  else if(st.tries>=2){st.done=true;st.correct=false;}
+  repaintQ(id,i,!silent&&!st.done);
+  return true;
+}
+
+/* ================= BUILDER ================= */
+function makeBuilder(elId,words,hint){
+  var el=document.getElementById(elId);if(!el)return;
+  var pool=shuffle(words.map(function(w,i){return i;})),line=[];
+  while(pool.join()===words.map(function(w,i){return i;}).join())pool=shuffle(pool);
+  function draw(msg,ok){
+    el.innerHTML='<div class="ua">Клацай на слова в правильному порядку:</div><div class="bline">'+
+      line.map(function(i){return '<button class="tile" data-b="l'+i+'">'+words[i]+'</button>';}).join("")+'</div><div class="bpool">'+
+      pool.map(function(i){return '<button class="tile" data-b="p'+i+'">'+words[i]+'</button>';}).join("")+'</div>'+
+      '<div class="bctrl" style="margin-top:10px"><button data-bc="check">Check</button><button class="ghost" data-bc="reset">↻ Reset</button><span class="bmsg" style="color:'+(ok?"var(--green)":"#a85a14")+'">'+(msg||"")+'</span></div>';
+  }
+  el.onclick=function(ev){
+    var t=ev.target.closest("button");if(!t)return;
+    var b=t.getAttribute("data-b"),c=t.getAttribute("data-bc");
+    if(b){var n=+b.slice(1);
+      if(b[0]==="p"){pool.splice(pool.indexOf(n),1);line.push(n);}else{line.splice(line.indexOf(n),1);pool.push(n);}
+      draw();}
+    if(c==="reset"){pool=shuffle(words.map(function(w,i){return i;}));line=[];draw();}
+    if(c==="check"){
+      if(pool.length){draw("Використай усі слова 🙂");return;}
+      var good=line.map(function(i){return words[i];}).join(" ")===words.join(" ");
+      draw(good?"✅ Perfect! "+words.join(" ")+".":"❌ "+hint,good);
+    }
+  };
+  draw();
+}
+
+/* ================= RESULTS ================= */
+function resultsHTML(){
+  var ids=["e11","e12","e13","e21","e22","e23","e31","e32","e33","f1","f2"],tot=0,max=0,h="";
+  ids.forEach(function(id){var sc=score(id)||{ok:0,done:0,n:15};tot+=sc.ok;max+=sc.n;
+    var col=sc.ok>=10?"var(--green)":sc.ok>=7?"var(--c50)":"var(--c25)";
+    h+='<div class="resrow"><span>'+EX[id].title+'</span><div class="pbar"><div style="width:'+(sc.ok/sc.n*100)+'%;background:'+col+'"></div></div><span>'+sc.ok+' / '+sc.n+'</span></div>';});
+  var p=Math.round(tot/max*100);
+  return '<h2>🏁 My results <span class="ua">Твої результати за всі вправи</span></h2><div class="total">'+tot+' / '+max+' <span class="ua">('+p+'%)</span></div>'+
+   '<p class="center big">'+(p>=85?"🏆 Brilliant! You really know how to talk about the future!":p>=65?"👍 Well done! Look again at the exercises with low scores.":p>=40?"🙂 Good start! Read the rules again and redo some exercises.":"📚 Go back to the rules (use the menu) and try the exercises again.")+'</p>'+
+   '<div class="res">'+h+'</div><div class="tip">📸 Зроби скріншот цієї сторінки, якщо вчитель попросить показати результат.</div>';
+}
+
+/* ================= NAVIGATION ================= */
+var cur=0;
+function titleOf(s){return s.nav||(s.ex?EX[s.ex].title.split(" · ")[0]:"");}
+function buildNav(){
+  var h='<div class="brand">🔮 Future Grammar</div>',last="";
+  SLIDES.forEach(function(s,i){
+    if(s.sec!==last){h+='<div class="sec">'+s.sec+'</div>';last=s.sec;}
+    var b="";if(s.ex){var sc=score(s.ex);if(sc&&sc.done)b='<span class="badge">'+sc.ok+'/'+sc.n+'</span>';}
+    var label=s.ex?EX[s.ex].title.replace(" · ",": "):s.nav;
+    h+='<a data-nav="'+i+'" class="'+(i===cur?"active":"")+'"><span>'+label+'</span>'+b+'</a>';
+  });
+  document.getElementById("nav").innerHTML=h;
+}
+function go(i){
+  if(i<0||i>=SLIDES.length)return;cur=i;var s=SLIDES[i];
+  var st=document.getElementById("stage");
+  var html=s.results?resultsHTML():s.ex?exHTML(s.ex):s.html;
+  st.innerHTML='<div class="slide">'+html+'</div>';st.scrollTop=0;
+  if(s.init)s.init();
+  if(s.ex)updScore(s.ex);
+  document.getElementById("where").textContent=s.sec;
+  document.getElementById("count").textContent=(i+1)+" / "+SLIDES.length;
+  document.getElementById("prog").style.width=((i+1)/SLIDES.length*100)+"%";
+  document.getElementById("prev").disabled=i===0;
+  document.getElementById("next").disabled=i===SLIDES.length-1;
+  document.getElementById("nav").classList.remove("open");
+  buildNav();
+}
+function goId(id){for(var i=0;i<SLIDES.length;i++)if(SLIDES[i].id===id)return go(i);}
+
+document.addEventListener("click",function(ev){
+  var t=ev.target.closest("[data-nav],[data-go],[data-o],[data-chk],[data-checkall],[data-restart],[data-flip],[data-replay]");
+  if(!t)return;var s=SLIDES[cur];
+  if(t.hasAttribute("data-nav"))return go(+t.getAttribute("data-nav"));
+  if(t.hasAttribute("data-go"))return goId(t.getAttribute("data-go"));
+  if(t.hasAttribute("data-flip")){var p=t.getAttribute("data-flip").split("|");var open=t.classList.toggle("open");t.innerHTML=open?p[0]+" → <u>"+p[1]+"</u>":p[0];return;}
+  if(t.hasAttribute("data-replay")){var svg=t.previousElementSibling;var c=svg.cloneNode(true);svg.parentNode.replaceChild(c,svg);return;}
+  if(!s.ex)return;var id=s.ex;
+  if(t.hasAttribute("data-o")){var i=+t.getAttribute("data-q"),st=S(id).q[i];if(st.done)return;
+    st.chosen=+t.getAttribute("data-o");st.done=true;st.correct=st.chosen===EX[id].items[i].a;repaintQ(id,i);return;}
+  if(t.hasAttribute("data-chk"))return checkTyped(id,+t.getAttribute("data-chk"));
+  if(t.hasAttribute("data-checkall")){
+    var any=false;EX[id].items.forEach(function(_,i){if(checkTyped(id,i,true))any=true;});
+    if(!any)alertMsg("Спочатку впиши відповіді 🙂");return;}
+  if(t.hasAttribute("data-restart")){delete state[id];go(cur);return;}
+});
+function alertMsg(m){var d=document.getElementById("dmsg");if(d){d.classList.add("show");d.style.background="#fff3d6";d.textContent=m;}}
+document.addEventListener("input",function(ev){
+  var t=ev.target;if(t.hasAttribute&&t.hasAttribute("data-in")){var s=SLIDES[cur];if(s.ex)S(s.ex).q[+t.getAttribute("data-in")].val=t.value;}
+});
+document.addEventListener("keydown",function(ev){
+  var t=ev.target;
+  if(t.tagName==="INPUT"&&t.type==="text"){
+    if(ev.key==="Enter"){var s=SLIDES[cur],i=+t.getAttribute("data-in");checkTyped(s.ex,i);
+      var st=S(s.ex).q[i];if(st.done){var nx=document.querySelector("input[data-in]");if(nx)nx.focus();}}
+    return;
+  }
+  if(t.tagName==="INPUT")return;
+  if(ev.key==="ArrowRight")go(cur+1);
+  if(ev.key==="ArrowLeft")go(cur-1);
+});
+document.getElementById("prev").onclick=function(){go(cur-1);};
+document.getElementById("next").onclick=function(){go(cur+1);};
+document.getElementById("menuBtn").onclick=function(){document.getElementById("nav").classList.toggle("open");};
+go(0);
+</script>
+</body>
+</html>
